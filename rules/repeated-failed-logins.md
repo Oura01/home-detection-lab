@@ -18,4 +18,4 @@ return false;
 **Gap:** does not catch password spraying (one password across many accounts).
 
 ## Alert evidence
-![Password spraying alert](../failed-logins-alert.png)
+![Failed logins alert](failed-logins-alert.png)
