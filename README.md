@@ -20,6 +20,15 @@ flowchart LR
 | [Password spraying](rules/password-spraying.md) | T1110.003 | Fired in testing |
 | [Discovery command burst](rules/discovery-commands.md) | T1033, T1087.001, T1016, T1082 | Fired in testing |
 
+## Alert triage script
+[triage.py](triage/triage.py) pulls active alerts from Wazuh, sorts them by
+severity and prints the next check for each one. It connects through an SSH tunnel.
+
+![Triage output](triage/triage-output.png)
+
+Limitations: shows only active alerts, logs in as admin (a read-only account
+would be safer) and skips certificate checks for the local tunnel.
+
 ## Investigations
 - [Repeated failed logins](reports/01-brute-force.md)
 
@@ -32,4 +41,4 @@ flowchart LR
 All tests ran only on my own machines, with test or made-up accounts.
 
 ## Next steps
-More detections and a Python triage script.
+More detections and more investigation reports.
