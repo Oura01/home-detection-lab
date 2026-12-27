@@ -26,3 +26,6 @@ return false;
 **What went wrong first:** the rule counted `user.name`, which was the account making the attempts, not the account targeted. It saw 1 account instead of 5. I checked the event fields and changed it to `user.target.name`.
 
 **Limitation:** an attacker who tries accounts slowly, more than 5 minutes apart, can avoid this rule.
+
+## Alert evidence
+![Password spraying alert](../password-spraying-alert.png)
