@@ -16,3 +16,6 @@ return false;
 **Tested:** 6 wrong-password attempts on a test account; the trigger fired.
 **False positives:** a user repeatedly mistyping, or a script using an old password.
 **Gap:** does not catch password spraying (one password across many accounts).
+
+## Alert evidence
+![Password spraying alert](../failed-logins-alert.png)
