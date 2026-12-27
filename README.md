@@ -6,7 +6,7 @@ A SIEM lab built at zero cost to simulate attacks, detect them and document the 
 - Wazuh 5.0.0 server in VirtualBox (4 GB RAM)
 - Windows 11 laptop as the monitored endpoint (Wazuh agent)
 - NAT and host-only networking
-- - Sysmon for process creation events
+- Sysmon for process creation events
 
 ```mermaid
 flowchart LR
