@@ -1,0 +1,33 @@
+# Home Detection Lab
+
+A SIEM lab built at zero cost to simulate attacks, detect them and document the investigation.
+
+## Setup
+- Wazuh 5.0.0 server in VirtualBox (4 GB RAM)
+- Windows 11 laptop as the monitored endpoint (Wazuh agent)
+- NAT and host-only networking
+
+```mermaid
+flowchart LR
+  A[Windows 11 endpoint] -->|logs| B[Wazuh server] --> C[Findings] --> D[Monitors] --> E[Alerts]
+```
+
+## Detections
+| Rule | MITRE ATT&CK | Status |
+|---|---|---|
+| [Password guessing](rules/repeated-failed-logins.md) | T1110.001 | Fired in testing; re-test due after a field fix |
+| [Password spraying](rules/password-spraying.md) | T1110.003 | Fired in testing |
+
+## Investigations
+- [Repeated failed logins](reports/01-brute-force.md)
+
+## Problems I solved
+- My spraying rule missed the test because it counted the account making the attempts, not the target. I fixed the field.
+- The dashboard would not start after a reboot. I found the indexer had failed and restarted it.
+- I recovered a lost VM password through the boot menu.
+
+## Safety
+All tests ran only on my own machines, with test or made-up accounts.
+
+## Next steps
+Sysmon, more detections and a Python triage script.
