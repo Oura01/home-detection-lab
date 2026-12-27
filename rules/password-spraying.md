@@ -28,4 +28,4 @@ return false;
 **Limitation:** an attacker who tries accounts slowly, more than 5 minutes apart, can avoid this rule.
 
 ## Alert evidence
-![Password spraying alert](../password-spraying-alert.png)
+![Password spraying alert](../password-spraying-alert.png.png)
