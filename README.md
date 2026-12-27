@@ -24,7 +24,7 @@ flowchart LR
 [triage.py](triage/triage.py) pulls active alerts from Wazuh, sorts them by
 severity and prints the next check for each one. It connects through an SSH tunnel.
 
-![Triage output](triage/triage-output.png)
+![Triage output](triage/triage-output.png.png)
 
 Limitations: shows only active alerts, logs in as admin (a read-only account
 would be safer) and skips certificate checks for the local tunnel.
