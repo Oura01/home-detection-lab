@@ -18,4 +18,4 @@ such as PowerShell's Get-ComputerInfo.
 
 **Test:** Ran the four commands on my own laptop. The alert fired on 27 Dec 2026.
 
-![Alert](discovery-alert.png)
+![Alert](discovery-alert.png.png)
