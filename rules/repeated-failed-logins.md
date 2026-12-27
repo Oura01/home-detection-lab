@@ -16,6 +16,7 @@ return false;
 **Tested:** 6 wrong-password attempts on a test account; the trigger fired.
 **False positives:** a user repeatedly mistyping, or a script using an old password.
 **Gap:** does not catch password spraying (one password across many accounts).
+**Fix applied:** now groups by `user.target.name` instead of `user.name`. Linux events may lack this field.
 
 ## Alert evidence
 ![Failed logins alert](failed-logins-alert.png)
