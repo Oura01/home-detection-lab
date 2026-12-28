@@ -22,13 +22,15 @@ flowchart LR
 | [Scheduled task created](rules/scheduled-task.md) | T1053.005 | Fired in testing |
 
 ## Alert triage script
-[triage.py](triage/triage.py) pulls active alerts from Wazuh, sorts them by
-severity and prints the next check for each one. It connects through an SSH tunnel.
+[triage.py](triage/triage.py) collects alerts from Wazuh through an SSH tunnel,
+ranks open alerts by severity and writes a report with the next check for each.
+It keeps its own history, so alerts seen earlier stay listed as closed.
 
 ![Triage output](triage/triage-output.png.png)
 
-Limitations: shows only active alerts, logs in as admin (a read-only account
-would be safer) and skips certificate checks for the local tunnel.
+Limitations: an alert that opens and closes between two runs is missed, it reads
+at most 100 alerts, logs in as admin (a read-only account would be safer) and
+skips certificate checks for the local tunnel.
 
 ## Investigations
 - [Repeated failed logins](reports/01-brute-force.md)
