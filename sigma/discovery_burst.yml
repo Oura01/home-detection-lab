@@ -1,0 +1,40 @@
+title: Discovery Command
+id: 2b9d6a14-8c47-4e2a-b3f5-91a0c7d5e621
+name: discovery_command
+status: experimental
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\whoami.exe'
+            - '\net.exe'
+            - '\ipconfig.exe'
+            - '\systeminfo.exe'
+    condition: selection
+level: low
+---
+title: Discovery Command Burst
+id: e4a83c07-5d1b-4f96-8a2c-6b0f9d3e7a45
+status: experimental
+description: 3 or more different discovery tools on one machine within 5 minutes
+tags:
+    - attack.discovery
+    - attack.t1033
+    - attack.t1087.001
+    - attack.t1016
+    - attack.t1082
+correlation:
+    type: value_count
+    rules:
+        - discovery_command
+    group-by:
+        - Computer
+    timespan: 5m
+    condition:
+        field: Image
+        gte: 3
+falsepositives:
+    - Technicians troubleshooting a computer
+level: medium
