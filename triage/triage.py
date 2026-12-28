@@ -19,6 +19,7 @@ PLAYBOOK = {
     "failed": "Check the targeted account and whether a successful logon (4624) followed.",
     "discovery": "Check which program started the commands and which user ran them.",
     "task": "Check the task name, what it runs and who created it. Remove it if unexpected.",
+    "scan": "Identify the source, check which ports answered and whether a logon attempt followed.",
 }
 
 
