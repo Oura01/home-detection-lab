@@ -19,6 +19,7 @@ flowchart LR
 | [Password guessing](rules/repeated-failed-logins.md) | T1110.001 | Fired in testing, re-tested after a field fix |
 | [Password spraying](rules/password-spraying.md) | T1110.003 | Fired in testing |
 | [Discovery command burst](rules/discovery-commands.md) | T1033, T1087.001, T1016, T1082 | Fired in testing |
+| [Scheduled task created](rules/scheduled-task.md) | T1053.005 | Fired in testing |
 
 ## Alert triage script
 [triage.py](triage/triage.py) pulls active alerts from Wazuh, sorts them by
