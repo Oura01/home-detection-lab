@@ -1,0 +1,20 @@
+name: checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pysigma==2.5.0
+      - name: Check Sigma rules
+        run: python tests/check_sigma.py
+      - name: Check the triage script for syntax errors
+        run: python -m py_compile triage/triage.py
