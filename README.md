@@ -31,6 +31,7 @@ would be safer) and skips certificate checks for the local tunnel.
 
 ## Investigations
 - [Repeated failed logins](reports/01-brute-force.md)
+- [Discovery command burst](reports/02-discovery-commands.md)
 
 ## Problems I solved
 - My spraying rule missed the test because it counted the account making the attempts, not the target. I fixed the field.
